@@ -14,6 +14,7 @@ public partial class MainWindow : Window
 
     private void ShowNotificationButton_Click(object sender, RoutedEventArgs e)
     {
-        _notificationService.Show("popup triggered", "you've just clicked the show popup button and here I am");
+        var dt = DateTime.Now;
+        _notificationService.Show(this, "popup triggered", $"{dt:F} {dt.Millisecond}");
     }
 }
