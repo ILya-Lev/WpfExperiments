@@ -1,0 +1,90 @@
+﻿<Window x:Class="Popup.App.NotificationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Popup.App"
+        mc:Ignorable="d"
+        Title="NotificationWindow" Height="100" Width="350"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        Loaded="Window_Loaded"
+        >
+
+    <Window.Resources>
+        <!-- Storyboard for the fade-in and slide-in animation -->
+        <Storyboard x:Key="FadeInStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                             From="0.0" To="1.0" Duration="0:0:0.5"/>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                             From="350" To="0" Duration="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <BackEase EasingMode="EaseOut" Amplitude="0.2"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        <!-- Storyboard for the fade-out animation -->
+        <Storyboard x:Key="FadeOutStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                             To="0.0" Duration="0:0:0.5"/>
+        </Storyboard>
+    </Window.Resources>
+
+
+    <Border x:Name="MainBorder" 
+            Background="#F0444455" 
+            BorderBrush="#FF666677"
+            BorderThickness="1" 
+            CornerRadius="8"
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10" Color="Black" Opacity="0.5"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Icon -->
+            <Path Grid.Column="0" Data="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z M13,17h-2v-6h2v6z M13,9h-2V7h2V9z" 
+                  Fill="White" VerticalAlignment="Center" Margin="15,0,10,0" Width="24" Height="24" Stretch="Uniform"/>
+
+            <!-- Content -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleTextBlock" Text="Title" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                <TextBlock x:Name="MessageTextBlock" Text="This is the notification message." Foreground="White" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Close Button -->
+            <Button Grid.Column="2" 
+                    Content="&#x2715;" 
+                    Foreground="White"
+                    FontSize="12"
+                    FontWeight="Bold"
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Right"
+                    Margin="0,5,10,0"
+                    Click="CloseButton_Click"
+                    Cursor="Hand">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="5">
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+
+    <!-- This transform is the target for our slide-in animation -->
+    <Window.RenderTransform>
+        <TranslateTransform/>
+    </Window.RenderTransform>
+</Window>
